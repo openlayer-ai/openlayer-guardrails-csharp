@@ -659,15 +659,15 @@
    "class": "SpacyRecognizer",
    "context": [],
    "entities": [
-    "PHONE_NUMBER",
+    "AGE",
     "DATE_TIME",
-    "ID",
-    "PERSON",
-    "NRP",
-    "LOCATION",
-    "ORGANIZATION",
     "EMAIL",
-    "AGE"
+    "ID",
+    "LOCATION",
+    "NRP",
+    "ORGANIZATION",
+    "PERSON",
+    "PHONE_NUMBER"
    ],
    "name": "SpacyRecognizer"
   }

@@ -1,0 +1,99 @@
+# One text per line. Blank lines and lines starting with '#' are skipped.
+# "\n" in a line is replaced by a newline. Keep texts short and add one line per edge case.
+My email is john@example.com and SSN is 123-45-6789
+Contact me at jane.doe+promo@mail.co.uk or call (212) 555-0198.
+Send it to admin@localhost or to bob@invalid.notatld please.
+My credit card is 4111 1111 1111 1111, exp 09/27.
+Visa 4111-1111-1111-1111 and amex 378282246310005 were both charged.
+The card number 4012888888881881 failed the check.
+Bank account 12345678 at Chase, routing 021000021.
+Please wire to IBAN GB82 WEST 1234 5698 7654 32 today.
+IBAN: DE89370400440532013000, BIC COBADEFFXXX.
+iban gb82west12345698765432 in lower case
+My IP is 192.168.1.1 and the gateway is 10.0.0.1/24.
+Server at 2001:0db8:85a3:0000:0000:8a2e:0370:7334 and ::1 for loopback.
+Mapped address ::ffff:192.168.0.1 and ip 256.1.1.1 and 01.2.3.4
+Bitcoin wallet 1BoatSLRHtKNngkdXEeobR76b53LETtpyT received 2 BTC.
+Send crypto to bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq please.
+Driver license A1234567 issued in CA; passport 912803456.
+US passport number 123456789 and passport C03005988 for travel.
+ITIN 912-70-1234 for the taxpayer.
+NHS number 943 476 5919 for the patient.
+DEA certificate AB1234563 for the medical license.
+MAC address 00:1A:2B:3C:4D:5E and 0000.0c12.3456 on the switch.
+UUID 123e4567-e89b-12d3-a456-426614174000 and nil 00000000-0000-0000-0000-000000000000
+Visit https://www.openlayer.com/docs?x=1 or www.example.org for info.
+The link is "http://example.com/path" and 'docs.python.org'.
+Born on 01/02/1990, joined 2023-04-05, left 15.08.2021.
+Meeting at 2024-01-15T10:30:00Z and again on 5-JAN-2024.
+I was born on March 3rd, 1985 and moved last week.
+Call me tomorrow at 3pm or next Monday morning.
+John Smith lives in Seattle and works at Microsoft.
+Maria Silva mora em São Paulo e trabalha na Petrobras.
+Dr. Emily Chen saw the patient in Boston on Tuesday.
+Phone +1 415-555-2671 and UK +44 20 7946 0958 and DE +49 30 901820.
+Mobile 07700 900123 and Israeli +972-3-1234567.
+Indian number +91 98765 43210 and Brazil +55 11 91234-5678.
+CPF 123.456.789-09 e CNPJ 11.222.333/0001-81 do cliente.
+CPF 12345678909 sem formatação; CNPJ 11222333000181.
+Endereço com CEP 01310-100, São Paulo.
+Codigo 01310-100 sem contexto.
+Ligue para (11) 91234-5678 ou +55 (21) 98765-4321.
+CPF inválido 111.111.111-11 e 123.456.789-00.
+SSN 078-05-1120 is the famous Woolworth number; 123-45-6789 too.
+Social security 219-09-9999, ssn 219 09 9999, and 219.09.9999.
+Invalid SSNs: 000-12-3456, 666-12-3456, 123-00-4567, 123-45-0000.
+Mixed delimiters 123-45.6789 should be invalid.
+Account number 1234567890123 for check deposit.
+handset IMEI 352099001761481 not registering on the network
+352099001761481 is the IMEI of the handset
+IMEI 35-209900-176148-1 blocked after theft
+Device IMEISV 3520990017614823 seen
+The SIM ICCID 8944501012345678901 was swapped.
+IMSI 310150123456789 attached to the network.
+Subscriber IMSI 724-05-1234567890 roaming abroad.
+eSIM EID 89049032000001000000123456789012 profile download
+Cell tower LAC 12345 CID 6789 handover.
+CGI 310-410-12345-6789 coverage report.
+Order number 352099001761481 shipped to the device owner.
+Timestamp 20240115120000 in the log.
+account #123456 balance due
+CPNI call detail record: called 555-123-4567 for 12 minutes.
+Billing detail shows calls to (555) 987-6543 and +1 555 222 3333.
+Just a phone 555-123-4567 with no context.
+acct no: 8675309012 account pin required
+My number is 212-555-0198 and my wife's is 212.555.0199.
+Nothing sensitive here, just a friendly hello.
+The quick brown fox jumps over the lazy dog.
+Prices rose 4.5% in Q3 2023; revenue was $1.2M.
+Version 1.2.3.4 of the app was released.
+Reference: 1234 5678 9012 3456 7890.
+Here is a long number 98765432109876543210 without context.
+Emails: a@b.co, x.y@sub.domain.museum, test@例え.jp
+Unicode café résumé naïve and emoji 😀 next to john@example.com
+Tabs\tand\nnewlines with 4111111111111111 inside.
+"Quoted (parenthesized) [bracketed] {braced} text," she said.
+Don't, can't, won't — it's 5 o'clock in the U.S.A. at 9 a.m.
+Mr. and Mrs. Jones paid $50.00 vs. $60 on 3/4.
+Hyphenated well-known e-mail co-operate re-enter.
+URLs like http://localhost:8080/api and ftp://files.example.net/x.zip
+Mid-sentence:4111111111111111;semicolon,comma
+:-) :( <3 ;) emoticons and smileys
+L'Oréal and O'Neill met at 10:30 a.m. yesterday.
+The IP 8.8.8.8/32 and 172.16.0.0/12 networks.
+fe80::1%eth0 is link-local; 2001:db8::/32 is documentation.
+Passport number: 123456789; driver's license: D1234567.
+My SSN is 123 45 6789 and my wife's SSN is 987-65-4321.
+Visa card 4111 1111 1111 1111 expires next year; CVV 123.
+Card 5500 0000 0000 0004 and Discover 6011111111111117.
+Diners 30569309025904 and JCB 3530111333300000.
+Tax id 912 70 1234 for the individual taxpayer.
+The patient's NHS no. is 485 777 3456.
+Customer called from 415.555.2671 about the invoice.
+Please contact support@openlayer.com or visit openlayer.com/support.
+His IBAN is FR1420041010050500013M02606 and hers is NL91ABNA0417164300.
+The wallet 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy got crypto.
+IMEI 490154203237518 and imei 356938035643809 on two handsets.
+EID 89 0490 3200 0001 0000 0012 3456 7890 12 for the euicc.
+ICCID 8901 2602 1234 5678 9012 on the chip card.
+Line one\nLine two with ssn 123-45-6789\nLine three

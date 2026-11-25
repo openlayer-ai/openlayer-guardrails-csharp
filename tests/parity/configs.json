@@ -1,0 +1,27 @@
+[
+  {"id": "pii_default", "kind": "pii"},
+  {"id": "pii_redact_all", "kind": "pii", "options": {
+    "block_entities": [],
+    "redact_entities": ["CREDIT_CARD", "CRYPTO", "IBAN_CODE", "IP_ADDRESS", "US_SSN", "US_BANK_NUMBER", "US_DRIVER_LICENSE",
+      "US_PASSPORT", "US_ITIN", "UK_NHS", "MEDICAL_LICENSE", "MAC_ADDRESS", "UUID", "PHONE_NUMBER", "EMAIL_ADDRESS", "URL",
+      "DATE_TIME", "PERSON", "LOCATION", "ORGANIZATION", "NRP"],
+    "confidence_threshold": 0.3}},
+  {"id": "pii_low_threshold", "kind": "pii", "options": {"confidence_threshold": 0.01}},
+  {"id": "pii_brazil", "kind": "pii", "options": {
+    "block_entities": ["BR_CPF", "BR_CNPJ"],
+    "redact_entities": ["BR_CEP", "BR_PHONE_NUMBER", "EMAIL_ADDRESS", "PERSON"],
+    "confidence_threshold": 0.5}},
+  {"id": "pii_telecom", "kind": "pii", "options": {
+    "redact_entities": ["TELECOM_IMEI", "TELECOM_IMSI", "TELECOM_ICCID", "TELECOM_EID", "TELECOM_CELL_ID",
+      "CPNI_ACCOUNT", "CPNI_CALL_DETAIL", "DATE_TIME", "PHONE_NUMBER", "CREDIT_CARD"]}},
+  {"id": "pii_telecom_checksum_off", "kind": "pii", "options": {
+    "redact_entities": ["TELECOM_IMEI", "TELECOM_IMSI", "TELECOM_ICCID", "TELECOM_EID", "TELECOM_CELL_ID", "DATE_TIME"],
+    "checksum_mode": "off", "confidence_threshold": 0.3}},
+  {"id": "pii_pseudonym", "kind": "pii", "options": {
+    "redact_entities": ["EMAIL_ADDRESS", "PHONE_NUMBER", "TELECOM_IMEI", "TELECOM_IMSI"],
+    "pseudonymize_entities": ["EMAIL_ADDRESS", "TELECOM_IMEI", "TELECOM_IMSI"],
+    "pseudonym_key": "parity-key"}},
+  {"id": "cpni_no_key", "kind": "cpni"},
+  {"id": "cpni_key", "kind": "cpni", "options": {"pseudonym_key": "parity-key"}},
+  {"id": "cpni_context0", "kind": "cpni", "options": {"pseudonym_key": "k2", "context_suffix_count": 0}}
+]

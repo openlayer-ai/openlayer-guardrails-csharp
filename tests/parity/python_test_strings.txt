@@ -1,0 +1,76 @@
+# Harvested from openlayer-guardrails/tests by reference.py --harvest. Do not edit.
+(11) 91234-5678
+(555) 123-4567
++1 (555) 123-4567
++1 555-123-4567
++55 (11) 91234-5678
++55 11 912345678
+11 912345678
+11 digits is below every telecom length window.
+14 digits overlaps the IMSI window; the MCC check must reject it.
+16 digits: the SVN replaces the check digit, so nothing to validate.
+35 209900 176148 1
+35209900176148 1
+47 U.S.C. 222
+47 U.S.C. 222(h)(3) excludes subscriber list information from CPNI.
+: EID fails mod-97
+: ICCID must start 89
+A 15-digit run matches both patterns; context picks the winner.
+A Brazil-only deployment can tighten the filter to MCC 724.
+A wider window would score these; 1 token deliberately does not.
+CEP 01310-100 em São Paulo
+CEP 01310100 registrado
+CNPJ 11.222.333/0001-81 ativo
+CNPJ 11111111111111 registrado
+CPF 529.982.247-25
+CPF 52998224725
+CPNI_ACCOUNT caps at 12 digits, so a 15-digit IMEI cannot match it.
+Can you pull up account number 8675309012 and check the billing detail?
+Context is what carries a bare digit run over the 0.7 default.
+Customer called about handset IMEI 352099001761481; the SIM ICCID 8944500102198340960 was replaced and the subscriber IMSI 724051234567890 now attaches normally.
+Floor score is 0.7, which exactly equals the default threshold.
+For account number 8675309012 the call detail shows a call to 555-123-4567; the handset IMEI 352099001761481 is also blocked.
+For acct #123456789, see the CDR
+IMSI 724-05-1234567890 subscriber roaming
+Our billing detail team can be reached at 555-000-1111 for questions
+SIM ICCID 8944500102198340960 activated
+Scores 0.4 bare, below the 0.7 default threshold.
+Separately, ship the replacement to 555-987-6543.
+Separators are required, so a bare 10-digit run does not match.
+Telecom entities are opt-in, per OPEN-9443.
+The EID uses mod-97; applying Luhn to it would be wrong.
+The call detail record shows a call to 555-123-4567 lasting 42 minutes.
+You can reach our support line at 555-123-4567 anytime.
+account 352099001761481 on the handset
+account ACC-123456789 past due
+billing account ACC-123456789 is past due
+call detail for account #111111111
+call detail for account #222222222
+call detail reference 5551234567 logged
+card 4532015112830366 declined
+checksum_mode applies to IMEI-15, ICCID and EID only.
+cliente CPF 529.982.247-25 com aparelho IMEI 352099001761481 bloqueado
+eSIM EID 89049032005008882600338089981835 profile download
+empresa CNPJ 11222333000181 ativa
+handover from cell 724-05-12345-67890 reported
+handset IMEI 352099001761481 not registering
+handset IMEI 352099001761482 not registering
+ligue para +55 (11) 91234-5678
+o CEP do endereço é 01310-100
+o CPF do cliente é 529.982.247-25
+o CPF do cliente é 529.982.247-26
+o CPF é 529.982.247-25
+o CPF é 529.982.247-25 confirmado
+o código 01310-100 apareceu
+please verify account number 8675309012 before proceeding
+pull the call detail for account number 8675309012
+pull up account number 8675309012 for the billing detail
+reference 8675309012 logged
+subscriber IMSI 310150123456789 roaming
+subscriber IMSI 724051234567890 is roaming
+subscriber IMSI 724051234567890 roaming
+telefone (11) 91234-5678
+telefone +55 (11) 91234-5678
+the CDR shows a call to 555-123-4567 lasting 4 minutes
+the outage began on January 15 2026
+your account #123456 is ready

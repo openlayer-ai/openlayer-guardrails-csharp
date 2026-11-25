@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Openlayer.Guardrails/Openlayer.Guardrails.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Openlayer.Guardrails.Tests/Openlayer.Guardrails.Tests.csproj" />
+  </Folder>
 </Solution>
