@@ -172,7 +172,7 @@ def main() -> None:
             "spacy_model": spacy_model,
             "phonenumbers": md.version("phonenumbers"),
             "tldextract": md.version("tldextract"),
-            "python": sys.version.split()[0],
+            "python": "%d.%d" % sys.version_info[:2],
         },
         "texts": text_records,
         "results": results,
