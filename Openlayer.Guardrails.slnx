@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Openlayer.Guardrails.Onnx/Openlayer.Guardrails.Onnx.csproj" />
     <Project Path="src/Openlayer.Guardrails/Openlayer.Guardrails.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Openlayer.Guardrails.Onnx.Tests/Openlayer.Guardrails.Onnx.Tests.csproj" />
     <Project Path="tests/Openlayer.Guardrails.Tests/Openlayer.Guardrails.Tests.csproj" />
   </Folder>
 </Solution>
