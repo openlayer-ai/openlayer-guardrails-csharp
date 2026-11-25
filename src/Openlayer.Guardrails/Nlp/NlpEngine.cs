@@ -167,16 +167,57 @@ namespace Openlayer.Guardrails.Nlp
 
             if (_options.NerModel != null)
             {
+                // Presidio's HuggingFaceTokenPipe: align each prediction to whole spaCy tokens
+                // (doc.char_span(..., alignment_mode="expand")) and skip one that starts before
+                // the previous prediction ended.
+                var previousEnd = 0;
                 foreach (var e in _options.NerModel.Recognize(text))
                 {
+                    var span = CharSpanExpand(tokens, e.Start, e.End);
+                    if (span == null || span.Value.Start < previousEnd)
+                    {
+                        continue;
+                    }
+                    previousEnd = e.End;
                     if (ModelToPresidioEntityMapping.TryGetValue(e.Label, out var mapped))
                     {
-                        entities.Add(new NlpEntity(mapped, e.Start, e.End, _options.NerScore, _options.NerModel.GetType().Name));
+                        entities.Add(new NlpEntity(mapped, span.Value.Start, span.Value.End, _options.NerScore, _options.NerModel.GetType().Name));
                     }
                 }
             }
 
             return new NlpArtifacts(tokens, lemmas, entities);
+        }
+
+        /// <summary>spaCy's <c>Doc.char_span(start, end, alignment_mode="expand")</c>.</summary>
+        internal static (int Start, int End)? CharSpanExpand(IReadOnlyList<Token> tokens, int start, int end)
+        {
+            int ByChar(int c)
+            {
+                for (var i = 0; i < tokens.Count; i++)
+                {
+                    if (tokens[i].Idx <= c && c < tokens[i].Idx + tokens[i].Text.Length + (tokens[i].Spacy ? 1 : 0))
+                    {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            var first = -1;
+            var last = -1;
+            for (var i = 0; i < tokens.Count; i++)
+            {
+                if (tokens[i].Idx == start) first = i;
+                if (tokens[i].Idx + tokens[i].Text.Length == end) last = i;
+            }
+            if (first < 0) first = ByChar(start);
+            if (last < 0) last = ByChar(end - 1);
+            if (first < 0 || last < 0 || last < first)
+            {
+                return null;
+            }
+            return (tokens[first].Idx, tokens[last].Idx + tokens[last].Text.Length);
         }
 
         /// <summary>
