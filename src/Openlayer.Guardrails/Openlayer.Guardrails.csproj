@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Openlayer.Guardrails</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>Openlayer.Guardrails</PackageId>
+    <Description>Guardrails for LLM apps: PII and CPNI detection, redaction and keyed pseudonymization. A C# port of openlayer-guardrails, kept in parity with the Python library.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <EmbeddedResource Include="Resources/*" LogicalName="Openlayer.Guardrails.Resources.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Openlayer.Guardrails.Tests" />
+    <InternalsVisibleTo Include="Openlayer.Guardrails.Onnx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Same libphonenumber release as the Python `phonenumbers` package the parity suite pins. -->
+    <PackageReference Include="libphonenumber-csharp" Version="9.0.44" />
+    <PackageReference Include="Microsoft.Recognizers.Text.DateTime" Version="1.8.13" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+  </ItemGroup>
+
+</Project>
