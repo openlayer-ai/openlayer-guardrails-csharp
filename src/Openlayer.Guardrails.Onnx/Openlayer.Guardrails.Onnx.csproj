@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
+    <RootNamespace>Openlayer.Guardrails.Onnx</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <PackageId>Openlayer.Guardrails.Onnx</PackageId>
+    <Description>Model-based guardrails for Openlayer.Guardrails on ONNX Runtime: English and Brazilian Portuguese toxicity, prompt injection, and a BERT named-entity recognizer for PERSON / LOCATION / ORGANIZATION detection.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Openlayer.Guardrails.Onnx.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Openlayer.Guardrails/Openlayer.Guardrails.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>
