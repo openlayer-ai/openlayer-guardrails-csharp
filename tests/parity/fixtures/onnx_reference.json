@@ -7866,6 +7866,12 @@
  "ner": {
   "model": "dslim/bert-base-NER",
   "stride": 14,
+  "strategies": [
+   "simple",
+   "first",
+   "average",
+   "max"
+  ],
   "cases": [
    {
     "text": "My name is Wolfgang and I live in Berlin.",
@@ -7937,20 +7943,64 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 11,
-      "end": 19,
-      "score": 0.9991306662559509
-     },
-     {
-      "label": "LOC",
-      "start": 34,
-      "end": 40,
-      "score": 0.9995335340499878
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 19,
+       "score": 0.9991306662559509
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 40,
+       "score": 0.9995335340499878
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 19,
+       "score": 0.9991306662559509
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 40,
+       "score": 0.9995335340499878
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 19,
+       "score": 0.9991306662559509
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 40,
+       "score": 0.9995335340499878
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 19,
+       "score": 0.9991306662559509
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 40,
+       "score": 0.9995335340499878
+      }
+     ]
+    }
    },
    {
     "text": "John Smith works at Microsoft in Seattle, Washington.",
@@ -8022,32 +8072,112 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 0,
-      "end": 10,
-      "score": 0.9996763467788696
-     },
-     {
-      "label": "ORG",
-      "start": 20,
-      "end": 29,
-      "score": 0.998842716217041
-     },
-     {
-      "label": "LOC",
-      "start": 33,
-      "end": 40,
-      "score": 0.9990509152412415
-     },
-     {
-      "label": "LOC",
-      "start": 42,
-      "end": 52,
-      "score": 0.9987884163856506
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 10,
+       "score": 0.9996763467788696
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 29,
+       "score": 0.998842716217041
+      },
+      {
+       "label": "LOC",
+       "start": 33,
+       "end": 40,
+       "score": 0.9990509152412415
+      },
+      {
+       "label": "LOC",
+       "start": 42,
+       "end": 52,
+       "score": 0.9987884163856506
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 10,
+       "score": 0.9996763467788696
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 29,
+       "score": 0.998842716217041
+      },
+      {
+       "label": "LOC",
+       "start": 33,
+       "end": 40,
+       "score": 0.9990509152412415
+      },
+      {
+       "label": "LOC",
+       "start": 42,
+       "end": 52,
+       "score": 0.9987884163856506
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 10,
+       "score": 0.9996763467788696
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 29,
+       "score": 0.998842716217041
+      },
+      {
+       "label": "LOC",
+       "start": 33,
+       "end": 40,
+       "score": 0.9990509152412415
+      },
+      {
+       "label": "LOC",
+       "start": 42,
+       "end": 52,
+       "score": 0.9987884163856506
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 10,
+       "score": 0.9996763467788696
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 29,
+       "score": 0.998842716217041
+      },
+      {
+       "label": "LOC",
+       "start": 33,
+       "end": 40,
+       "score": 0.9990509152412415
+      },
+      {
+       "label": "LOC",
+       "start": 42,
+       "end": 52,
+       "score": 0.9987884163856506
+      }
+     ]
+    }
    },
    {
     "text": "Angela Merkel met Emmanuel Macron in Paris on Tuesday.",
@@ -8134,26 +8264,88 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 0,
-      "end": 13,
-      "score": 0.9978290796279907
-     },
-     {
-      "label": "PER",
-      "start": 18,
-      "end": 33,
-      "score": 0.9997255206108093
-     },
-     {
-      "label": "LOC",
-      "start": 37,
-      "end": 42,
-      "score": 0.9996752738952637
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9978290796279907
+      },
+      {
+       "label": "PER",
+       "start": 18,
+       "end": 33,
+       "score": 0.9997255206108093
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 42,
+       "score": 0.9996752738952637
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9997984766960144
+      },
+      {
+       "label": "PER",
+       "start": 18,
+       "end": 33,
+       "score": 0.9997634887695312
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 42,
+       "score": 0.9996752738952637
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9984884262084961
+      },
+      {
+       "label": "PER",
+       "start": 18,
+       "end": 33,
+       "score": 0.9997245073318481
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 42,
+       "score": 0.9996752738952637
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9997984766960144
+      },
+      {
+       "label": "PER",
+       "start": 18,
+       "end": 33,
+       "score": 0.9997634887695312
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 42,
+       "score": 0.9996752738952637
+      }
+     ]
+    }
    },
    {
     "text": "The European Union and the United Nations issued a joint statement.",
@@ -8235,20 +8427,64 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "ORG",
-      "start": 4,
-      "end": 18,
-      "score": 0.9994271993637085
-     },
-     {
-      "label": "ORG",
-      "start": 27,
-      "end": 41,
-      "score": 0.9994555711746216
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "ORG",
+       "start": 4,
+       "end": 18,
+       "score": 0.9994271993637085
+      },
+      {
+       "label": "ORG",
+       "start": 27,
+       "end": 41,
+       "score": 0.9994555711746216
+      }
+     ],
+     "first": [
+      {
+       "label": "ORG",
+       "start": 4,
+       "end": 18,
+       "score": 0.9994271993637085
+      },
+      {
+       "label": "ORG",
+       "start": 27,
+       "end": 41,
+       "score": 0.9994555711746216
+      }
+     ],
+     "average": [
+      {
+       "label": "ORG",
+       "start": 4,
+       "end": 18,
+       "score": 0.9994271993637085
+      },
+      {
+       "label": "ORG",
+       "start": 27,
+       "end": 41,
+       "score": 0.9994555711746216
+      }
+     ],
+     "max": [
+      {
+       "label": "ORG",
+       "start": 4,
+       "end": 18,
+       "score": 0.9994271993637085
+      },
+      {
+       "label": "ORG",
+       "start": 27,
+       "end": 41,
+       "score": 0.9994555711746216
+      }
+     ]
+    }
    },
    {
     "text": "Send the invoice to Dr. María José García at Banco Santander, Madrid.",
@@ -8365,38 +8601,100 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 24,
-      "end": 41,
-      "score": 0.9954426884651184
-     },
-     {
-      "label": "ORG",
-      "start": 45,
-      "end": 48,
-      "score": 0.9590137004852295
-     },
-     {
-      "label": "LOC",
-      "start": 48,
-      "end": 50,
-      "score": 0.8364808559417725
-     },
-     {
-      "label": "ORG",
-      "start": 51,
-      "end": 60,
-      "score": 0.9036256670951843
-     },
-     {
-      "label": "LOC",
-      "start": 62,
-      "end": 68,
-      "score": 0.9990822076797485
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 24,
+       "end": 41,
+       "score": 0.9954426884651184
+      },
+      {
+       "label": "ORG",
+       "start": 45,
+       "end": 48,
+       "score": 0.9590137004852295
+      },
+      {
+       "label": "LOC",
+       "start": 48,
+       "end": 50,
+       "score": 0.8364808559417725
+      },
+      {
+       "label": "ORG",
+       "start": 51,
+       "end": 60,
+       "score": 0.9036256670951843
+      },
+      {
+       "label": "LOC",
+       "start": 62,
+       "end": 68,
+       "score": 0.9990822076797485
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 24,
+       "end": 41,
+       "score": 0.9954426884651184
+      },
+      {
+       "label": "ORG",
+       "start": 45,
+       "end": 60,
+       "score": 0.970958948135376
+      },
+      {
+       "label": "LOC",
+       "start": 62,
+       "end": 68,
+       "score": 0.9990822076797485
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 24,
+       "end": 41,
+       "score": 0.9954426884651184
+      },
+      {
+       "label": "ORG",
+       "start": 45,
+       "end": 60,
+       "score": 0.6917448043823242
+      },
+      {
+       "label": "LOC",
+       "start": 62,
+       "end": 68,
+       "score": 0.9990822076797485
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 24,
+       "end": 41,
+       "score": 0.9954426884651184
+      },
+      {
+       "label": "ORG",
+       "start": 45,
+       "end": 60,
+       "score": 0.970958948135376
+      },
+      {
+       "label": "LOC",
+       "start": 62,
+       "end": 68,
+       "score": 0.9990822076797485
+      }
+     ]
+    }
    },
    {
     "text": "no entities here at all, just lowercase words",
@@ -8468,7 +8766,12 @@
       ]
      }
     ],
-    "entities": []
+    "entities": {
+     "simple": [],
+     "first": [],
+     "average": [],
+     "max": []
+    }
    },
    {
     "text": "Satya Nadella (CEO of Microsoft) spoke at Stanford University in California.",
@@ -8580,38 +8883,118 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 0,
-      "end": 2,
-      "score": 0.9997692704200745
-     },
-     {
-      "label": "PER",
-      "start": 2,
-      "end": 13,
-      "score": 0.9225170016288757
-     },
-     {
-      "label": "ORG",
-      "start": 22,
-      "end": 31,
-      "score": 0.9991156458854675
-     },
-     {
-      "label": "ORG",
-      "start": 42,
-      "end": 61,
-      "score": 0.998274564743042
-     },
-     {
-      "label": "LOC",
-      "start": 65,
-      "end": 75,
-      "score": 0.9994915723800659
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 2,
+       "score": 0.9997692704200745
+      },
+      {
+       "label": "PER",
+       "start": 2,
+       "end": 13,
+       "score": 0.9225170016288757
+      },
+      {
+       "label": "ORG",
+       "start": 22,
+       "end": 31,
+       "score": 0.9991156458854675
+      },
+      {
+       "label": "ORG",
+       "start": 42,
+       "end": 61,
+       "score": 0.998274564743042
+      },
+      {
+       "label": "LOC",
+       "start": 65,
+       "end": 75,
+       "score": 0.9994915723800659
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9997901916503906
+      },
+      {
+       "label": "ORG",
+       "start": 22,
+       "end": 31,
+       "score": 0.9991156458854675
+      },
+      {
+       "label": "ORG",
+       "start": 42,
+       "end": 61,
+       "score": 0.998274564743042
+      },
+      {
+       "label": "LOC",
+       "start": 65,
+       "end": 75,
+       "score": 0.9994915723800659
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.7848255038261414
+      },
+      {
+       "label": "ORG",
+       "start": 22,
+       "end": 31,
+       "score": 0.9991156458854675
+      },
+      {
+       "label": "ORG",
+       "start": 42,
+       "end": 61,
+       "score": 0.998274564743042
+      },
+      {
+       "label": "LOC",
+       "start": 65,
+       "end": 75,
+       "score": 0.9994915723800659
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 13,
+       "score": 0.9997901916503906
+      },
+      {
+       "label": "ORG",
+       "start": 22,
+       "end": 31,
+       "score": 0.9991156458854675
+      },
+      {
+       "label": "ORG",
+       "start": 42,
+       "end": 61,
+       "score": 0.998274564743042
+      },
+      {
+       "label": "LOC",
+       "start": 65,
+       "end": 75,
+       "score": 0.9994915723800659
+      }
+     ]
+    }
    },
    {
     "text": "Customer Jean-Luc Picard called from Toronto about account 123456.",
@@ -8713,20 +9096,64 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 9,
-      "end": 24,
-      "score": 0.9643939733505249
-     },
-     {
-      "label": "LOC",
-      "start": 37,
-      "end": 44,
-      "score": 0.9992384910583496
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 9,
+       "end": 24,
+       "score": 0.9643939733505249
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 44,
+       "score": 0.9992384910583496
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 9,
+       "end": 24,
+       "score": 0.9557480812072754
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 44,
+       "score": 0.9992384910583496
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 9,
+       "end": 24,
+       "score": 0.9556639194488525
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 44,
+       "score": 0.9992384910583496
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 9,
+       "end": 24,
+       "score": 0.9557480812072754
+      },
+      {
+       "label": "LOC",
+       "start": 37,
+       "end": 44,
+       "score": 0.9992384910583496
+      }
+     ]
+    }
    },
    {
     "text": "東京 and Zürich are cities; O'Neil works for AT&T.",
@@ -8828,32 +9255,1071 @@
       ]
      }
     ],
-    "entities": [
+    "entities": {
+     "simple": [
+      {
+       "label": "LOC",
+       "start": 0,
+       "end": 2,
+       "score": 0.5136315822601318
+      },
+      {
+       "label": "LOC",
+       "start": 7,
+       "end": 13,
+       "score": 0.9979909658432007
+      },
+      {
+       "label": "PER",
+       "start": 26,
+       "end": 32,
+       "score": 0.9605064392089844
+      },
+      {
+       "label": "ORG",
+       "start": 43,
+       "end": 47,
+       "score": 0.9992327690124512
+      }
+     ],
+     "first": [
+      {
+       "label": "LOC",
+       "start": 0,
+       "end": 2,
+       "score": 0.5136315822601318
+      },
+      {
+       "label": "LOC",
+       "start": 7,
+       "end": 13,
+       "score": 0.9979909658432007
+      },
+      {
+       "label": "PER",
+       "start": 26,
+       "end": 32,
+       "score": 0.9605064392089844
+      },
+      {
+       "label": "ORG",
+       "start": 43,
+       "end": 47,
+       "score": 0.9992327690124512
+      }
+     ],
+     "average": [
+      {
+       "label": "LOC",
+       "start": 0,
+       "end": 2,
+       "score": 0.5136315822601318
+      },
+      {
+       "label": "LOC",
+       "start": 7,
+       "end": 13,
+       "score": 0.9979909658432007
+      },
+      {
+       "label": "PER",
+       "start": 26,
+       "end": 32,
+       "score": 0.9605064392089844
+      },
+      {
+       "label": "ORG",
+       "start": 43,
+       "end": 47,
+       "score": 0.9992327690124512
+      }
+     ],
+     "max": [
+      {
+       "label": "LOC",
+       "start": 0,
+       "end": 2,
+       "score": 0.5136315822601318
+      },
+      {
+       "label": "LOC",
+       "start": 7,
+       "end": 13,
+       "score": 0.9979909658432007
+      },
+      {
+       "label": "PER",
+       "start": 26,
+       "end": 32,
+       "score": 0.9605064392089844
+      },
+      {
+       "label": "ORG",
+       "start": 43,
+       "end": 47,
+       "score": 0.9992327690124512
+      }
+     ]
+    }
+   },
+   {
+    "text": "O'Neill met L'Oréal",
+    "windows": [
      {
-      "label": "LOC",
-      "start": 0,
-      "end": 2,
-      "score": 0.5136315822601318
-     },
-     {
-      "label": "LOC",
-      "start": 7,
-      "end": 13,
-      "score": 0.9979909658432007
-     },
-     {
-      "label": "PER",
-      "start": 26,
-      "end": 32,
-      "score": 0.9605064392089844
-     },
-     {
-      "label": "ORG",
-      "start": 43,
-      "end": 47,
-      "score": 0.9992327690124512
+      "ids": [
+       101,
+       152,
+       112,
+       11935,
+       1899,
+       149,
+       112,
+       2926,
+       2744,
+       1348,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        8,
+        11
+       ],
+       [
+        12,
+        13
+       ],
+       [
+        13,
+        14
+       ],
+       [
+        14,
+        16
+       ],
+       [
+        16,
+        17
+       ],
+       [
+        17,
+        19
+       ],
+       [
+        0,
+        0
+       ]
+      ]
      }
-    ]
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 7,
+       "score": 0.9192045331001282
+      },
+      {
+       "label": "ORG",
+       "start": 12,
+       "end": 19,
+       "score": 0.981666088104248
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 7,
+       "score": 0.9192045331001282
+      },
+      {
+       "label": "ORG",
+       "start": 12,
+       "end": 19,
+       "score": 0.996096670627594
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 7,
+       "score": 0.9192045331001282
+      },
+      {
+       "label": "ORG",
+       "start": 12,
+       "end": 19,
+       "score": 0.9878823757171631
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 7,
+       "score": 0.9192045331001282
+      },
+      {
+       "label": "ORG",
+       "start": 12,
+       "end": 19,
+       "score": 0.996096670627594
+      }
+     ]
+    }
+   },
+   {
+    "text": "SSN 219-09-9999 and ITIN 912-70-1234",
+    "windows": [
+     {
+      "ids": [
+       101,
+       6663,
+       2249,
+       22588,
+       118,
+       4925,
+       118,
+       4850,
+       1580,
+       1580,
+       1105,
+       9686,
+       11607,
+       5539,
+       1477,
+       118,
+       3102,
+       118,
+       13414,
+       1527,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        10,
+        11
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        13,
+        14
+       ],
+       [
+        14,
+        15
+       ],
+       [
+        16,
+        19
+       ],
+       [
+        20,
+        22
+       ],
+       [
+        22,
+        24
+       ],
+       [
+        25,
+        27
+       ],
+       [
+        27,
+        28
+       ],
+       [
+        28,
+        29
+       ],
+       [
+        29,
+        31
+       ],
+       [
+        31,
+        32
+       ],
+       [
+        32,
+        35
+       ],
+       [
+        35,
+        36
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 3,
+       "score": 0.9664067625999451
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 22,
+       "score": 0.5571643710136414
+      }
+     ],
+     "first": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 3,
+       "score": 0.9939045310020447
+      },
+      {
+       "label": "ORG",
+       "start": 20,
+       "end": 24,
+       "score": 0.5571643710136414
+      }
+     ],
+     "average": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 3,
+       "score": 0.497835248708725
+      }
+     ],
+     "max": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 3,
+       "score": 0.9939045310020447
+      }
+     ]
+    }
+   },
+   {
+    "text": "Maria Silva mora em São Paulo",
+    "windows": [
+     {
+      "ids": [
+       101,
+       3406,
+       11211,
+       182,
+       6533,
+       9712,
+       7447,
+       8764,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        6,
+        11
+       ],
+       [
+        12,
+        13
+       ],
+       [
+        13,
+        16
+       ],
+       [
+        17,
+        19
+       ],
+       [
+        20,
+        23
+       ],
+       [
+        24,
+        29
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 11,
+       "score": 0.999321460723877
+      },
+      {
+       "label": "LOC",
+       "start": 20,
+       "end": 29,
+       "score": 0.9971626996994019
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 11,
+       "score": 0.999321460723877
+      },
+      {
+       "label": "LOC",
+       "start": 20,
+       "end": 29,
+       "score": 0.9971626996994019
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 11,
+       "score": 0.999321460723877
+      },
+      {
+       "label": "LOC",
+       "start": 20,
+       "end": 29,
+       "score": 0.9971626996994019
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 11,
+       "score": 0.999321460723877
+      },
+      {
+       "label": "LOC",
+       "start": 20,
+       "end": 29,
+       "score": 0.9971626996994019
+      }
+     ]
+    }
+   },
+   {
+    "text": "the U.S.A. and the U.S.C. code",
+    "windows": [
+     {
+      "ids": [
+       101,
+       1103,
+       158,
+       119,
+       156,
+       119,
+       138,
+       119,
+       1105,
+       1103,
+       158,
+       119,
+       156,
+       119,
+       140,
+       119,
+       3463,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        7,
+        8
+       ],
+       [
+        8,
+        9
+       ],
+       [
+        9,
+        10
+       ],
+       [
+        11,
+        14
+       ],
+       [
+        15,
+        18
+       ],
+       [
+        19,
+        20
+       ],
+       [
+        20,
+        21
+       ],
+       [
+        21,
+        22
+       ],
+       [
+        22,
+        23
+       ],
+       [
+        23,
+        24
+       ],
+       [
+        24,
+        25
+       ],
+       [
+        26,
+        30
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "LOC",
+       "start": 4,
+       "end": 9,
+       "score": 0.972598671913147
+      },
+      {
+       "label": "LOC",
+       "start": 19,
+       "end": 24,
+       "score": 0.9939932823181152
+      }
+     ],
+     "first": [
+      {
+       "label": "LOC",
+       "start": 4,
+       "end": 9,
+       "score": 0.972598671913147
+      },
+      {
+       "label": "LOC",
+       "start": 19,
+       "end": 24,
+       "score": 0.9939932823181152
+      }
+     ],
+     "average": [
+      {
+       "label": "LOC",
+       "start": 4,
+       "end": 9,
+       "score": 0.972598671913147
+      },
+      {
+       "label": "LOC",
+       "start": 19,
+       "end": 24,
+       "score": 0.9939932823181152
+      }
+     ],
+     "max": [
+      {
+       "label": "LOC",
+       "start": 4,
+       "end": 9,
+       "score": 0.972598671913147
+      },
+      {
+       "label": "LOC",
+       "start": 19,
+       "end": 24,
+       "score": 0.9939932823181152
+      }
+     ]
+    }
+   },
+   {
+    "text": "Chase bank on Market Street",
+    "windows": [
+     {
+      "ids": [
+       101,
+       5870,
+       3085,
+       1113,
+       6923,
+       1715,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        14,
+        20
+       ],
+       [
+        21,
+        27
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 5,
+       "score": 0.7200575470924377
+      },
+      {
+       "label": "LOC",
+       "start": 14,
+       "end": 27,
+       "score": 0.9806209802627563
+      }
+     ],
+     "first": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 5,
+       "score": 0.7200575470924377
+      },
+      {
+       "label": "LOC",
+       "start": 14,
+       "end": 27,
+       "score": 0.9806209802627563
+      }
+     ],
+     "average": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 5,
+       "score": 0.7200575470924377
+      },
+      {
+       "label": "LOC",
+       "start": 14,
+       "end": 27,
+       "score": 0.9806209802627563
+      }
+     ],
+     "max": [
+      {
+       "label": "ORG",
+       "start": 0,
+       "end": 5,
+       "score": 0.7200575470924377
+      },
+      {
+       "label": "LOC",
+       "start": 14,
+       "end": 27,
+       "score": 0.9806209802627563
+      }
+     ]
+    }
+   },
+   {
+    "text": "My name is Jonathan McAllister-Whitfield and I bank with Rabobank in 's-Hertogenbosch.",
+    "windows": [
+     {
+      "ids": [
+       101,
+       1422,
+       1271,
+       1110,
+       4947,
+       150,
+       1665,
+       1592,
+       22790,
+       118,
+       160,
+       17481,
+       2427,
+       1105,
+       146,
+       3085,
+       1114,
+       16890,
+       4043,
+       8607,
+       1107,
+       112,
+       188,
+       118,
+       1430,
+       2430,
+       4915,
+       18071,
+       1732,
+       119,
+       102
+      ],
+      "offsets": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        8,
+        10
+       ],
+       [
+        11,
+        19
+       ],
+       [
+        20,
+        21
+       ],
+       [
+        21,
+        22
+       ],
+       [
+        22,
+        23
+       ],
+       [
+        23,
+        30
+       ],
+       [
+        30,
+        31
+       ],
+       [
+        31,
+        32
+       ],
+       [
+        32,
+        35
+       ],
+       [
+        35,
+        40
+       ],
+       [
+        41,
+        44
+       ],
+       [
+        45,
+        46
+       ],
+       [
+        47,
+        51
+       ],
+       [
+        52,
+        56
+       ],
+       [
+        57,
+        59
+       ],
+       [
+        59,
+        61
+       ],
+       [
+        61,
+        65
+       ],
+       [
+        66,
+        68
+       ],
+       [
+        69,
+        70
+       ],
+       [
+        70,
+        71
+       ],
+       [
+        71,
+        72
+       ],
+       [
+        72,
+        75
+       ],
+       [
+        75,
+        77
+       ],
+       [
+        77,
+        80
+       ],
+       [
+        80,
+        83
+       ],
+       [
+        83,
+        85
+       ],
+       [
+        85,
+        86
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 30,
+       "score": 0.9979715347290039
+      },
+      {
+       "label": "ORG",
+       "start": 31,
+       "end": 46,
+       "score": 0.9695870280265808
+      },
+      {
+       "label": "ORG",
+       "start": 57,
+       "end": 65,
+       "score": 0.9889025092124939
+      },
+      {
+       "label": "LOC",
+       "start": 70,
+       "end": 71,
+       "score": 0.9687528014183044
+      },
+      {
+       "label": "LOC",
+       "start": 72,
+       "end": 85,
+       "score": 0.9919454455375671
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 30,
+       "score": 0.9993767738342285
+      },
+      {
+       "label": "ORG",
+       "start": 31,
+       "end": 46,
+       "score": 0.9627578258514404
+      },
+      {
+       "label": "ORG",
+       "start": 57,
+       "end": 65,
+       "score": 0.9992130994796753
+      },
+      {
+       "label": "LOC",
+       "start": 70,
+       "end": 71,
+       "score": 0.9687528014183044
+      },
+      {
+       "label": "LOC",
+       "start": 72,
+       "end": 85,
+       "score": 0.9967703819274902
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 30,
+       "score": 0.9985260963439941
+      },
+      {
+       "label": "ORG",
+       "start": 31,
+       "end": 46,
+       "score": 0.8595262169837952
+      },
+      {
+       "label": "ORG",
+       "start": 57,
+       "end": 65,
+       "score": 0.6558502316474915
+      },
+      {
+       "label": "LOC",
+       "start": 70,
+       "end": 71,
+       "score": 0.9687528014183044
+      },
+      {
+       "label": "LOC",
+       "start": 72,
+       "end": 85,
+       "score": 0.7928210496902466
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 11,
+       "end": 30,
+       "score": 0.9993767738342285
+      },
+      {
+       "label": "ORG",
+       "start": 31,
+       "end": 46,
+       "score": 0.9722616672515869
+      },
+      {
+       "label": "ORG",
+       "start": 57,
+       "end": 65,
+       "score": 0.9992130994796753
+      },
+      {
+       "label": "LOC",
+       "start": 70,
+       "end": 71,
+       "score": 0.9687528014183044
+      },
+      {
+       "label": "LOC",
+       "start": 72,
+       "end": 85,
+       "score": 0.9981398582458496
+      }
+     ]
+    }
    },
    {
     "text": "Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Tim Cook visited Apple offices in Cupertino. The quarterly report covers revenue, churn and support volume across every region. Our team reviewed the dashboards, compared them with last year, and wrote short notes for each metric. Finally, Sundar Pichai flew to London.",
@@ -11776,266 +13242,970 @@
       ]
      }
     ],
-    "entities": [
-     {
-      "label": "PER",
-      "start": 0,
-      "end": 8,
-      "score": 0.9995089769363403
-     },
-     {
-      "label": "ORG",
-      "start": 17,
-      "end": 22,
-      "score": 0.9983281493186951
-     },
-     {
-      "label": "LOC",
-      "start": 34,
-      "end": 43,
-      "score": 0.9968491196632385
-     },
-     {
-      "label": "PER",
-      "start": 231,
-      "end": 239,
-      "score": 0.9994758367538452
-     },
-     {
-      "label": "ORG",
-      "start": 248,
-      "end": 253,
-      "score": 0.9983912110328674
-     },
-     {
-      "label": "LOC",
-      "start": 265,
-      "end": 274,
-      "score": 0.9962138533592224
-     },
-     {
-      "label": "PER",
-      "start": 462,
-      "end": 470,
-      "score": 0.9994165897369385
-     },
-     {
-      "label": "ORG",
-      "start": 479,
-      "end": 484,
-      "score": 0.9980331063270569
-     },
-     {
-      "label": "LOC",
-      "start": 496,
-      "end": 505,
-      "score": 0.992220401763916
-     },
-     {
-      "label": "PER",
-      "start": 693,
-      "end": 701,
-      "score": 0.999343752861023
-     },
-     {
-      "label": "ORG",
-      "start": 710,
-      "end": 715,
-      "score": 0.9986259937286377
-     },
-     {
-      "label": "LOC",
-      "start": 727,
-      "end": 736,
-      "score": 0.9954879283905029
-     },
-     {
-      "label": "PER",
-      "start": 924,
-      "end": 932,
-      "score": 0.9991353154182434
-     },
-     {
-      "label": "ORG",
-      "start": 941,
-      "end": 946,
-      "score": 0.9982957243919373
-     },
-     {
-      "label": "LOC",
-      "start": 958,
-      "end": 967,
-      "score": 0.9933667182922363
-     },
-     {
-      "label": "PER",
-      "start": 1155,
-      "end": 1163,
-      "score": 0.9992297887802124
-     },
-     {
-      "label": "ORG",
-      "start": 1172,
-      "end": 1177,
-      "score": 0.9978407621383667
-     },
-     {
-      "label": "LOC",
-      "start": 1189,
-      "end": 1198,
-      "score": 0.9863355159759521
-     },
-     {
-      "label": "PER",
-      "start": 1386,
-      "end": 1394,
-      "score": 0.9991071820259094
-     },
-     {
-      "label": "ORG",
-      "start": 1403,
-      "end": 1408,
-      "score": 0.9974338412284851
-     },
-     {
-      "label": "LOC",
-      "start": 1420,
-      "end": 1429,
-      "score": 0.9933722615242004
-     },
-     {
-      "label": "PER",
-      "start": 1617,
-      "end": 1625,
-      "score": 0.9993182420730591
-     },
-     {
-      "label": "ORG",
-      "start": 1634,
-      "end": 1639,
-      "score": 0.9981340765953064
-     },
-     {
-      "label": "LOC",
-      "start": 1651,
-      "end": 1660,
-      "score": 0.9708600044250488
-     },
-     {
-      "label": "PER",
-      "start": 1848,
-      "end": 1856,
-      "score": 0.9992668628692627
-     },
-     {
-      "label": "ORG",
-      "start": 1865,
-      "end": 1870,
-      "score": 0.9981369972229004
-     },
-     {
-      "label": "LOC",
-      "start": 1882,
-      "end": 1891,
-      "score": 0.9758817553520203
-     },
-     {
-      "label": "PER",
-      "start": 2079,
-      "end": 2082,
-      "score": 0.9968959093093872
-     },
-     {
-      "label": "PER",
-      "start": 2083,
-      "end": 2087,
-      "score": 0.5962201356887817
-     },
-     {
-      "label": "ORG",
-      "start": 2096,
-      "end": 2101,
-      "score": 0.99713134765625
-     },
-     {
-      "label": "LOC",
-      "start": 2113,
-      "end": 2116,
-      "score": 0.44363120198249817
-     },
-     {
-      "label": "LOC",
-      "start": 2119,
-      "end": 2122,
-      "score": 0.8607709407806396
-     },
-     {
-      "label": "PER",
-      "start": 2310,
-      "end": 2313,
-      "score": 0.9951851963996887
-     },
-     {
-      "label": "PER",
-      "start": 2314,
-      "end": 2318,
-      "score": 0.7004963159561157
-     },
-     {
-      "label": "ORG",
-      "start": 2327,
-      "end": 2332,
-      "score": 0.9960368275642395
-     },
-     {
-      "label": "LOC",
-      "start": 2344,
-      "end": 2347,
-      "score": 0.5208473205566406
-     },
-     {
-      "label": "LOC",
-      "start": 2350,
-      "end": 2353,
-      "score": 0.9924890995025635
-     },
-     {
-      "label": "PER",
-      "start": 2541,
-      "end": 2549,
-      "score": 0.9997602701187134
-     },
-     {
-      "label": "ORG",
-      "start": 2558,
-      "end": 2563,
-      "score": 0.998445451259613
-     },
-     {
-      "label": "LOC",
-      "start": 2575,
-      "end": 2584,
-      "score": 0.9962103366851807
-     },
-     {
-      "label": "PER",
-      "start": 2781,
-      "end": 2784,
-      "score": 0.9994089603424072
-     },
-     {
-      "label": "PER",
-      "start": 2784,
-      "end": 2793,
-      "score": 0.931535542011261
-     },
-     {
-      "label": "LOC",
-      "start": 2803,
-      "end": 2809,
-      "score": 0.9993675351142883
-     }
-    ]
+    "entities": {
+     "simple": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 8,
+       "score": 0.9995089769363403
+      },
+      {
+       "label": "ORG",
+       "start": 17,
+       "end": 22,
+       "score": 0.9983281493186951
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 43,
+       "score": 0.9968491196632385
+      },
+      {
+       "label": "PER",
+       "start": 231,
+       "end": 239,
+       "score": 0.9994758367538452
+      },
+      {
+       "label": "ORG",
+       "start": 248,
+       "end": 253,
+       "score": 0.9983912110328674
+      },
+      {
+       "label": "LOC",
+       "start": 265,
+       "end": 274,
+       "score": 0.9962138533592224
+      },
+      {
+       "label": "PER",
+       "start": 462,
+       "end": 470,
+       "score": 0.9994165897369385
+      },
+      {
+       "label": "ORG",
+       "start": 479,
+       "end": 484,
+       "score": 0.9980331063270569
+      },
+      {
+       "label": "LOC",
+       "start": 496,
+       "end": 505,
+       "score": 0.992220401763916
+      },
+      {
+       "label": "PER",
+       "start": 693,
+       "end": 701,
+       "score": 0.999343752861023
+      },
+      {
+       "label": "ORG",
+       "start": 710,
+       "end": 715,
+       "score": 0.9986259937286377
+      },
+      {
+       "label": "LOC",
+       "start": 727,
+       "end": 736,
+       "score": 0.9954879283905029
+      },
+      {
+       "label": "PER",
+       "start": 924,
+       "end": 932,
+       "score": 0.9991353154182434
+      },
+      {
+       "label": "ORG",
+       "start": 941,
+       "end": 946,
+       "score": 0.9982957243919373
+      },
+      {
+       "label": "LOC",
+       "start": 958,
+       "end": 967,
+       "score": 0.9933667182922363
+      },
+      {
+       "label": "PER",
+       "start": 1155,
+       "end": 1163,
+       "score": 0.9992297887802124
+      },
+      {
+       "label": "ORG",
+       "start": 1172,
+       "end": 1177,
+       "score": 0.9978407621383667
+      },
+      {
+       "label": "LOC",
+       "start": 1189,
+       "end": 1198,
+       "score": 0.9863355159759521
+      },
+      {
+       "label": "PER",
+       "start": 1386,
+       "end": 1394,
+       "score": 0.9991071820259094
+      },
+      {
+       "label": "ORG",
+       "start": 1403,
+       "end": 1408,
+       "score": 0.9974338412284851
+      },
+      {
+       "label": "LOC",
+       "start": 1420,
+       "end": 1429,
+       "score": 0.9933722615242004
+      },
+      {
+       "label": "PER",
+       "start": 1617,
+       "end": 1625,
+       "score": 0.9993182420730591
+      },
+      {
+       "label": "ORG",
+       "start": 1634,
+       "end": 1639,
+       "score": 0.9981340765953064
+      },
+      {
+       "label": "LOC",
+       "start": 1651,
+       "end": 1660,
+       "score": 0.9708600044250488
+      },
+      {
+       "label": "PER",
+       "start": 1848,
+       "end": 1856,
+       "score": 0.9992668628692627
+      },
+      {
+       "label": "ORG",
+       "start": 1865,
+       "end": 1870,
+       "score": 0.9981369972229004
+      },
+      {
+       "label": "LOC",
+       "start": 1882,
+       "end": 1891,
+       "score": 0.9758817553520203
+      },
+      {
+       "label": "PER",
+       "start": 2079,
+       "end": 2082,
+       "score": 0.9968959093093872
+      },
+      {
+       "label": "PER",
+       "start": 2083,
+       "end": 2087,
+       "score": 0.5962201356887817
+      },
+      {
+       "label": "ORG",
+       "start": 2096,
+       "end": 2101,
+       "score": 0.99713134765625
+      },
+      {
+       "label": "LOC",
+       "start": 2113,
+       "end": 2116,
+       "score": 0.44363120198249817
+      },
+      {
+       "label": "LOC",
+       "start": 2119,
+       "end": 2122,
+       "score": 0.8607709407806396
+      },
+      {
+       "label": "PER",
+       "start": 2310,
+       "end": 2313,
+       "score": 0.9951851963996887
+      },
+      {
+       "label": "PER",
+       "start": 2314,
+       "end": 2318,
+       "score": 0.7004963159561157
+      },
+      {
+       "label": "ORG",
+       "start": 2327,
+       "end": 2332,
+       "score": 0.9960368275642395
+      },
+      {
+       "label": "LOC",
+       "start": 2344,
+       "end": 2347,
+       "score": 0.5208473205566406
+      },
+      {
+       "label": "LOC",
+       "start": 2350,
+       "end": 2353,
+       "score": 0.9924890995025635
+      },
+      {
+       "label": "PER",
+       "start": 2541,
+       "end": 2549,
+       "score": 0.9997602701187134
+      },
+      {
+       "label": "ORG",
+       "start": 2558,
+       "end": 2563,
+       "score": 0.998445451259613
+      },
+      {
+       "label": "LOC",
+       "start": 2575,
+       "end": 2584,
+       "score": 0.9962103366851807
+      },
+      {
+       "label": "PER",
+       "start": 2781,
+       "end": 2784,
+       "score": 0.9994089603424072
+      },
+      {
+       "label": "PER",
+       "start": 2784,
+       "end": 2793,
+       "score": 0.931535542011261
+      },
+      {
+       "label": "LOC",
+       "start": 2803,
+       "end": 2809,
+       "score": 0.9993675351142883
+      }
+     ],
+     "first": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 8,
+       "score": 0.9995089769363403
+      },
+      {
+       "label": "ORG",
+       "start": 17,
+       "end": 22,
+       "score": 0.9983281493186951
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 43,
+       "score": 0.9980589747428894
+      },
+      {
+       "label": "PER",
+       "start": 231,
+       "end": 239,
+       "score": 0.9994758367538452
+      },
+      {
+       "label": "ORG",
+       "start": 248,
+       "end": 253,
+       "score": 0.9983912110328674
+      },
+      {
+       "label": "LOC",
+       "start": 265,
+       "end": 274,
+       "score": 0.997967541217804
+      },
+      {
+       "label": "PER",
+       "start": 462,
+       "end": 470,
+       "score": 0.9994165897369385
+      },
+      {
+       "label": "ORG",
+       "start": 479,
+       "end": 484,
+       "score": 0.9980331063270569
+      },
+      {
+       "label": "LOC",
+       "start": 496,
+       "end": 505,
+       "score": 0.9974160194396973
+      },
+      {
+       "label": "PER",
+       "start": 693,
+       "end": 701,
+       "score": 0.999343752861023
+      },
+      {
+       "label": "ORG",
+       "start": 710,
+       "end": 715,
+       "score": 0.9986259937286377
+      },
+      {
+       "label": "LOC",
+       "start": 727,
+       "end": 736,
+       "score": 0.9978609681129456
+      },
+      {
+       "label": "PER",
+       "start": 924,
+       "end": 932,
+       "score": 0.9991353154182434
+      },
+      {
+       "label": "ORG",
+       "start": 941,
+       "end": 946,
+       "score": 0.9982957243919373
+      },
+      {
+       "label": "LOC",
+       "start": 958,
+       "end": 967,
+       "score": 0.9971736669540405
+      },
+      {
+       "label": "PER",
+       "start": 1155,
+       "end": 1163,
+       "score": 0.9992297887802124
+      },
+      {
+       "label": "ORG",
+       "start": 1172,
+       "end": 1177,
+       "score": 0.9978407621383667
+      },
+      {
+       "label": "LOC",
+       "start": 1189,
+       "end": 1198,
+       "score": 0.996496856212616
+      },
+      {
+       "label": "PER",
+       "start": 1386,
+       "end": 1394,
+       "score": 0.9991071820259094
+      },
+      {
+       "label": "ORG",
+       "start": 1403,
+       "end": 1408,
+       "score": 0.9974338412284851
+      },
+      {
+       "label": "LOC",
+       "start": 1420,
+       "end": 1429,
+       "score": 0.9967823028564453
+      },
+      {
+       "label": "PER",
+       "start": 1617,
+       "end": 1625,
+       "score": 0.9993182420730591
+      },
+      {
+       "label": "ORG",
+       "start": 1634,
+       "end": 1639,
+       "score": 0.9981340765953064
+      },
+      {
+       "label": "LOC",
+       "start": 1651,
+       "end": 1660,
+       "score": 0.9975646734237671
+      },
+      {
+       "label": "PER",
+       "start": 1848,
+       "end": 1856,
+       "score": 0.9992668628692627
+      },
+      {
+       "label": "ORG",
+       "start": 1865,
+       "end": 1870,
+       "score": 0.9981369972229004
+      },
+      {
+       "label": "LOC",
+       "start": 1882,
+       "end": 1891,
+       "score": 0.9971326589584351
+      },
+      {
+       "label": "PER",
+       "start": 2079,
+       "end": 2082,
+       "score": 0.9968959093093872
+      },
+      {
+       "label": "PER",
+       "start": 2083,
+       "end": 2087,
+       "score": 0.5962201356887817
+      },
+      {
+       "label": "ORG",
+       "start": 2096,
+       "end": 2101,
+       "score": 0.99713134765625
+      },
+      {
+       "label": "LOC",
+       "start": 2113,
+       "end": 2122,
+       "score": 0.44363120198249817
+      },
+      {
+       "label": "PER",
+       "start": 2310,
+       "end": 2313,
+       "score": 0.9951851963996887
+      },
+      {
+       "label": "PER",
+       "start": 2314,
+       "end": 2318,
+       "score": 0.7004963159561157
+      },
+      {
+       "label": "ORG",
+       "start": 2327,
+       "end": 2332,
+       "score": 0.9960368275642395
+      },
+      {
+       "label": "LOC",
+       "start": 2344,
+       "end": 2353,
+       "score": 0.5208473205566406
+      },
+      {
+       "label": "PER",
+       "start": 2541,
+       "end": 2549,
+       "score": 0.9997602701187134
+      },
+      {
+       "label": "ORG",
+       "start": 2558,
+       "end": 2563,
+       "score": 0.998445451259613
+      },
+      {
+       "label": "LOC",
+       "start": 2575,
+       "end": 2584,
+       "score": 0.998689591884613
+      },
+      {
+       "label": "PER",
+       "start": 2781,
+       "end": 2794,
+       "score": 0.9995425939559937
+      },
+      {
+       "label": "LOC",
+       "start": 2803,
+       "end": 2809,
+       "score": 0.9993675351142883
+      }
+     ],
+     "average": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 8,
+       "score": 0.9995089769363403
+      },
+      {
+       "label": "ORG",
+       "start": 17,
+       "end": 22,
+       "score": 0.9983281493186951
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 43,
+       "score": 0.6641809940338135
+      },
+      {
+       "label": "PER",
+       "start": 231,
+       "end": 239,
+       "score": 0.9994758367538452
+      },
+      {
+       "label": "ORG",
+       "start": 248,
+       "end": 253,
+       "score": 0.9983912110328674
+      },
+      {
+       "label": "LOC",
+       "start": 265,
+       "end": 274,
+       "score": 0.6635737419128418
+      },
+      {
+       "label": "PER",
+       "start": 462,
+       "end": 470,
+       "score": 0.9994165897369385
+      },
+      {
+       "label": "ORG",
+       "start": 479,
+       "end": 484,
+       "score": 0.9980331063270569
+      },
+      {
+       "label": "LOC",
+       "start": 496,
+       "end": 505,
+       "score": 0.6597650647163391
+      },
+      {
+       "label": "PER",
+       "start": 693,
+       "end": 701,
+       "score": 0.999343752861023
+      },
+      {
+       "label": "ORG",
+       "start": 710,
+       "end": 715,
+       "score": 0.9986259937286377
+      },
+      {
+       "label": "LOC",
+       "start": 727,
+       "end": 736,
+       "score": 0.6628828048706055
+      },
+      {
+       "label": "PER",
+       "start": 924,
+       "end": 932,
+       "score": 0.9991353154182434
+      },
+      {
+       "label": "ORG",
+       "start": 941,
+       "end": 946,
+       "score": 0.9982957243919373
+      },
+      {
+       "label": "LOC",
+       "start": 958,
+       "end": 967,
+       "score": 0.6609921455383301
+      },
+      {
+       "label": "PER",
+       "start": 1155,
+       "end": 1163,
+       "score": 0.9992297887802124
+      },
+      {
+       "label": "ORG",
+       "start": 1172,
+       "end": 1177,
+       "score": 0.9978407621383667
+      },
+      {
+       "label": "LOC",
+       "start": 1189,
+       "end": 1198,
+       "score": 0.6541880965232849
+      },
+      {
+       "label": "PER",
+       "start": 1386,
+       "end": 1394,
+       "score": 0.9991071820259094
+      },
+      {
+       "label": "ORG",
+       "start": 1403,
+       "end": 1408,
+       "score": 0.9974338412284851
+      },
+      {
+       "label": "LOC",
+       "start": 1420,
+       "end": 1429,
+       "score": 0.6611279845237732
+      },
+      {
+       "label": "PER",
+       "start": 1617,
+       "end": 1625,
+       "score": 0.9993182420730591
+      },
+      {
+       "label": "ORG",
+       "start": 1634,
+       "end": 1639,
+       "score": 0.9981340765953064
+      },
+      {
+       "label": "LOC",
+       "start": 1651,
+       "end": 1660,
+       "score": 0.6383541822433472
+      },
+      {
+       "label": "PER",
+       "start": 1848,
+       "end": 1856,
+       "score": 0.9992668628692627
+      },
+      {
+       "label": "ORG",
+       "start": 1865,
+       "end": 1870,
+       "score": 0.9981369972229004
+      },
+      {
+       "label": "LOC",
+       "start": 1882,
+       "end": 1891,
+       "score": 0.6435200572013855
+      },
+      {
+       "label": "PER",
+       "start": 2079,
+       "end": 2082,
+       "score": 0.9968959093093872
+      },
+      {
+       "label": "PER",
+       "start": 2083,
+       "end": 2087,
+       "score": 0.5962201356887817
+      },
+      {
+       "label": "ORG",
+       "start": 2096,
+       "end": 2101,
+       "score": 0.99713134765625
+      },
+      {
+       "label": "PER",
+       "start": 2310,
+       "end": 2313,
+       "score": 0.9951851963996887
+      },
+      {
+       "label": "PER",
+       "start": 2314,
+       "end": 2318,
+       "score": 0.7004963159561157
+      },
+      {
+       "label": "ORG",
+       "start": 2327,
+       "end": 2332,
+       "score": 0.9960368275642395
+      },
+      {
+       "label": "PER",
+       "start": 2541,
+       "end": 2549,
+       "score": 0.9997602701187134
+      },
+      {
+       "label": "ORG",
+       "start": 2558,
+       "end": 2563,
+       "score": 0.998445451259613
+      },
+      {
+       "label": "LOC",
+       "start": 2575,
+       "end": 2584,
+       "score": 0.6633405685424805
+      },
+      {
+       "label": "PER",
+       "start": 2781,
+       "end": 2794,
+       "score": 0.7834601998329163
+      },
+      {
+       "label": "LOC",
+       "start": 2803,
+       "end": 2809,
+       "score": 0.9993675351142883
+      }
+     ],
+     "max": [
+      {
+       "label": "PER",
+       "start": 0,
+       "end": 8,
+       "score": 0.9995089769363403
+      },
+      {
+       "label": "ORG",
+       "start": 17,
+       "end": 22,
+       "score": 0.9983281493186951
+      },
+      {
+       "label": "LOC",
+       "start": 34,
+       "end": 43,
+       "score": 0.9991820454597473
+      },
+      {
+       "label": "PER",
+       "start": 231,
+       "end": 239,
+       "score": 0.9994758367538452
+      },
+      {
+       "label": "ORG",
+       "start": 248,
+       "end": 253,
+       "score": 0.9983912110328674
+      },
+      {
+       "label": "LOC",
+       "start": 265,
+       "end": 274,
+       "score": 0.9991092085838318
+      },
+      {
+       "label": "PER",
+       "start": 462,
+       "end": 470,
+       "score": 0.9994165897369385
+      },
+      {
+       "label": "ORG",
+       "start": 479,
+       "end": 484,
+       "score": 0.9980331063270569
+      },
+      {
+       "label": "LOC",
+       "start": 496,
+       "end": 505,
+       "score": 0.9990881681442261
+      },
+      {
+       "label": "PER",
+       "start": 693,
+       "end": 701,
+       "score": 0.999343752861023
+      },
+      {
+       "label": "ORG",
+       "start": 710,
+       "end": 715,
+       "score": 0.9986259937286377
+      },
+      {
+       "label": "LOC",
+       "start": 727,
+       "end": 736,
+       "score": 0.9990155696868896
+      },
+      {
+       "label": "PER",
+       "start": 924,
+       "end": 932,
+       "score": 0.9991353154182434
+      },
+      {
+       "label": "ORG",
+       "start": 941,
+       "end": 946,
+       "score": 0.9982957243919373
+      },
+      {
+       "label": "LOC",
+       "start": 958,
+       "end": 967,
+       "score": 0.9987741112709045
+      },
+      {
+       "label": "PER",
+       "start": 1155,
+       "end": 1163,
+       "score": 0.9992297887802124
+      },
+      {
+       "label": "ORG",
+       "start": 1172,
+       "end": 1177,
+       "score": 0.9978407621383667
+      },
+      {
+       "label": "LOC",
+       "start": 1189,
+       "end": 1198,
+       "score": 0.9987323880195618
+      },
+      {
+       "label": "PER",
+       "start": 1386,
+       "end": 1394,
+       "score": 0.9991071820259094
+      },
+      {
+       "label": "ORG",
+       "start": 1403,
+       "end": 1408,
+       "score": 0.9974338412284851
+      },
+      {
+       "label": "LOC",
+       "start": 1420,
+       "end": 1429,
+       "score": 0.9979244470596313
+      },
+      {
+       "label": "PER",
+       "start": 1617,
+       "end": 1625,
+       "score": 0.9993182420730591
+      },
+      {
+       "label": "ORG",
+       "start": 1634,
+       "end": 1639,
+       "score": 0.9981340765953064
+      },
+      {
+       "label": "LOC",
+       "start": 1651,
+       "end": 1660,
+       "score": 0.9986140727996826
+      },
+      {
+       "label": "PER",
+       "start": 1848,
+       "end": 1856,
+       "score": 0.9992668628692627
+      },
+      {
+       "label": "ORG",
+       "start": 1865,
+       "end": 1870,
+       "score": 0.9981369972229004
+      },
+      {
+       "label": "LOC",
+       "start": 1882,
+       "end": 1891,
+       "score": 0.9985363483428955
+      },
+      {
+       "label": "PER",
+       "start": 2079,
+       "end": 2082,
+       "score": 0.9968959093093872
+      },
+      {
+       "label": "PER",
+       "start": 2083,
+       "end": 2087,
+       "score": 0.5962201356887817
+      },
+      {
+       "label": "ORG",
+       "start": 2096,
+       "end": 2101,
+       "score": 0.99713134765625
+      },
+      {
+       "label": "PER",
+       "start": 2310,
+       "end": 2313,
+       "score": 0.9951851963996887
+      },
+      {
+       "label": "PER",
+       "start": 2314,
+       "end": 2318,
+       "score": 0.7004963159561157
+      },
+      {
+       "label": "ORG",
+       "start": 2327,
+       "end": 2332,
+       "score": 0.9960368275642395
+      },
+      {
+       "label": "PER",
+       "start": 2541,
+       "end": 2549,
+       "score": 0.9997602701187134
+      },
+      {
+       "label": "ORG",
+       "start": 2558,
+       "end": 2563,
+       "score": 0.998445451259613
+      },
+      {
+       "label": "LOC",
+       "start": 2575,
+       "end": 2584,
+       "score": 0.9991760849952698
+      },
+      {
+       "label": "PER",
+       "start": 2781,
+       "end": 2794,
+       "score": 0.9995425939559937
+      },
+      {
+       "label": "LOC",
+       "start": 2803,
+       "end": 2809,
+       "score": 0.9993675351142883
+      }
+     ]
+    }
    }
   ]
  },

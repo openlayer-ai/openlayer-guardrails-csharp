@@ -91,18 +91,27 @@ public class ModelParityTests
         Report("deberta-injection (stand-in for prompt-guard)", delta);
     }
 
-    [SkippableFact]
-    public void BertNer_entities_match_the_huggingface_pipeline()
+    [SkippableTheory]
+    [InlineData("simple", NerAggregationStrategy.Simple)]
+    [InlineData("first", NerAggregationStrategy.First)]
+    [InlineData("average", NerAggregationStrategy.Average)]
+    [InlineData("max", NerAggregationStrategy.Max)]
+    public void BertNer_entities_match_the_huggingface_pipeline(string strategyName, NerAggregationStrategy strategy)
     {
         var directory = Fixtures.RequireModel("bert-base-ner");
         var reference = Fixtures.Reference.GetProperty("ner");
-        using var ner = new BertNerModel(new BertNerModelOptions { ModelDirectory = directory, Stride = reference.GetProperty("stride").GetInt32() });
+        using var ner = new BertNerModel(new BertNerModelOptions
+        {
+            ModelDirectory = directory,
+            Stride = reference.GetProperty("stride").GetInt32(),
+            AggregationStrategy = strategy,
+        });
         var delta = new MaxDelta();
         var count = 0;
         foreach (var c in reference.GetProperty("cases").EnumerateArray())
         {
             var text = c.GetProperty("text").GetString()!;
-            var expected = c.GetProperty("entities").EnumerateArray().ToList();
+            var expected = c.GetProperty("entities").GetProperty(strategyName).EnumerateArray().ToList();
             var actual = ner.Recognize(text);
             Assert.Equal(
                 expected.Select(e => (e.GetProperty("label").GetString(), e.GetProperty("start").GetInt32(), e.GetProperty("end").GetInt32())),
@@ -113,8 +122,8 @@ public class ModelParityTests
             }
             count += actual.Count;
         }
-        _output.WriteLine($"bert-base-ner: {count} entities identical");
-        Report("bert-base-ner", delta);
+        _output.WriteLine($"bert-base-ner ({strategyName}): {count} entities identical");
+        Report($"bert-base-ner ({strategyName})", delta);
     }
 
     [SkippableFact]
