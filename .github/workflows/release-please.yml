@@ -1,0 +1,76 @@
+# release-please opens a "release: X.Y.Z" PR from conventional commits on main. Merging it tags
+# the release, and the publish job pushes both packages to nuget.org.
+#
+# Publishing uses nuget.org Trusted Publishing (GitHub OIDC), so no API key is stored. The
+# nuget.org policy must match: owner openlayer-ai, repository openlayer-guardrails-csharp,
+# workflow release-please.yml. NUGET_USER (a repository *variable*) is the nuget.org profile
+# name of the account that created the policy. Run the workflow by hand with publish=true to
+# re-publish the current version if an upload failed.
+name: Release Please
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the current version to nuget.org
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-please:
+    if: github.repository == 'openlayer-ai/openlayer-guardrails-csharp' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+        id: release
+
+  publish:
+    needs: release-please
+    if: >-
+      always() && github.repository == 'openlayer-ai/openlayer-guardrails-csharp' &&
+      (needs.release-please.outputs.release_created == 'true' || inputs.publish)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC token for nuget.org Trusted Publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Check release environment
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          if [ -z "${NUGET_USER:-}" ]; then
+            echo "::error::Set the NUGET_USER repository variable (nuget.org profile name that owns the Trusted Publishing policy)."; exit 1
+          fi
+
+      - name: Pack
+        run: dotnet pack Openlayer.Guardrails.slnx -c Release -o artifacts
+
+      - name: Log in to nuget.org (OIDC)
+        id: login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

@@ -1,0 +1,46 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: build + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Check formatting
+        run: dotnet format Openlayer.Guardrails.slnx --verify-no-changes
+
+      - name: Build
+        run: dotnet build Openlayer.Guardrails.slnx -c Release -warnaserror
+
+      # The parity tests compare against the committed Python reference fixtures. Model-based
+      # ONNX tests skip here (no models); parity.yml runs them with exported models.
+      - name: Test
+        run: dotnet test Openlayer.Guardrails.slnx -c Release --no-build
+
+      - name: Run the example
+        run: dotnet run --project examples/QuickStart -c Release
+
+      - name: Pack
+        run: dotnet pack Openlayer.Guardrails.slnx -c Release --no-build -o artifacts
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nupkg
+          path: artifacts/*.nupkg

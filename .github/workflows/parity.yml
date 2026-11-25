@@ -1,0 +1,109 @@
+# Keeps the C# port in parity with the Python reference.
+#
+# pinned:  regenerates the exported resources and the reference fixture from the versions in
+#          tools/export/requirements.txt and fails if they differ from what is committed, then
+#          runs the C# tests against them.
+# latest:  the same against the newest openlayer-guardrails / Presidio / spaCy on PyPI, weekly.
+#          A failure here means upstream changed: bump requirements.txt, regenerate, and port
+#          any code change (see README "Maintaining parity").
+# onnx:    exports the models and runs the model parity tests (manual or weekly; ~2 GB).
+name: Parity
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'tools/**'
+      - '.github/workflows/parity.yml'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  presidio:
+    name: presidio (${{ matrix.reference }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        reference: [pinned, latest]
+        exclude:
+          - reference: ${{ github.event_name == 'schedule' && 'none' || 'latest' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Install the Python reference
+        env:
+          REFERENCE: ${{ matrix.reference }}
+        run: |
+          if [ "$REFERENCE" = pinned ]; then
+            pip install -r tools/export/requirements.txt
+          else
+            grep '^en_core_web' tools/export/requirements.txt > /tmp/models.txt
+            pip install --upgrade 'openlayer-guardrails[pii]' presidio-analyzer presidio-anonymizer spacy spacy-lookups-data tldextract phonenumbers -r /tmp/models.txt
+            pip freeze | grep -iE 'guardrails|presidio|spacy|tldextract|phonenumbers'
+          fi
+
+      - name: Regenerate resources and the reference fixture
+        run: |
+          python tools/export/export_resources.py src/Openlayer.Guardrails/Resources
+          python tests/parity/reference.py
+
+      - name: Committed exports match the reference
+        if: matrix.reference == 'pinned'
+        run: git diff --exit-code -- src/Openlayer.Guardrails/Resources tests/parity/fixtures
+
+      - name: C# tests against the regenerated reference
+        run: dotnet test tests/Openlayer.Guardrails.Tests -c Release
+
+  onnx:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Export the models
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r tools/export/requirements-onnx.txt
+          python tools/export/export_onnx.py "$RUNNER_TEMP/models"
+
+      - name: Reference matches the committed fixture
+        run: |
+          python tests/parity/onnx_reference.py
+          git diff --exit-code -- tests/parity/fixtures
+
+      - name: Model parity tests
+        env:
+          OPENLAYER_GUARDRAILS_MODELS_DIR: ${{ runner.temp }}/models
+        run: dotnet test tests/Openlayer.Guardrails.Onnx.Tests -c Release
