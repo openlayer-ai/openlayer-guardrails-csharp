@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/QuickStart/QuickStart.csproj" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Openlayer.Guardrails.Onnx/Openlayer.Guardrails.Onnx.csproj" />
     <Project Path="src/Openlayer.Guardrails/Openlayer.Guardrails.csproj" />

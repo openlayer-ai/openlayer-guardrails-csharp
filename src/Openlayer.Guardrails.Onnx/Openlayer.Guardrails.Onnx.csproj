@@ -6,8 +6,13 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <PackageId>Openlayer.Guardrails.Onnx</PackageId>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <Description>Model-based guardrails for Openlayer.Guardrails on ONNX Runtime: English and Brazilian Portuguese toxicity, prompt injection, and a BERT named-entity recognizer for PERSON / LOCATION / ORGANIZATION detection.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="Openlayer.Guardrails.Onnx.Tests" />
