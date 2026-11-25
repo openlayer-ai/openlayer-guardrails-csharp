@@ -180,6 +180,15 @@ namespace Openlayer.Guardrails.Onnx
                 return value > 0 ? "inf" : "-inf";
             }
             var text = value.ToString("R", CultureInfo.InvariantCulture);
+            if (text.IndexOf('E') < 0 && Math.Abs(value) >= 1e16)
+            {
+                // .NET writes 1e16 positionally; Python switches to exponent notation.
+                var negative = text.StartsWith("-", StringComparison.Ordinal);
+                var digits = (negative ? text.Substring(1) : text).Split('.')[0];
+                var significant = digits.TrimEnd('0');
+                var mantissa = significant.Length > 1 ? significant[0] + "." + significant.Substring(1) : significant;
+                return (negative ? "-" : "") + mantissa + "e+" + (digits.Length - 1).ToString("00", CultureInfo.InvariantCulture);
+            }
             if (text.IndexOf('E') >= 0)
             {
                 // Python switches to exponent notation at 1e16 / 1e-5 with a two-digit exponent.
