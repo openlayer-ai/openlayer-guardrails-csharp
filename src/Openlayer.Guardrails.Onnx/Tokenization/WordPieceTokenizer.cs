@@ -20,6 +20,7 @@ namespace Openlayer.Guardrails.Onnx.Tokenization
     internal sealed class WordPieceTokenizer : ISequenceTokenizer
     {
         private readonly Dictionary<string, int> _vocab;
+        private readonly Dictionary<int, string> _idToToken;
         private readonly string _unkToken;
         private readonly int _unkId;
         private readonly string _prefix;
@@ -42,6 +43,11 @@ namespace Openlayer.Guardrails.Onnx.Tokenization
             string sepToken)
         {
             _vocab = vocab;
+            _idToToken = new Dictionary<int, string>(vocab.Count);
+            foreach (var entry in vocab)
+            {
+                _idToToken[entry.Value] = entry.Key;
+            }
             _unkToken = unkToken;
             _unkId = vocab[unkToken];
             _prefix = prefix;
@@ -59,6 +65,9 @@ namespace Openlayer.Guardrails.Onnx.Tokenization
         public int SepId { get; }
 
         public int UnkId => _unkId;
+
+        /// <summary>The vocabulary string of <paramref name="id"/> (<c>convert_ids_to_tokens</c>).</summary>
+        public string IdToToken(int id) => _idToToken.TryGetValue(id, out var token) ? token : _unkToken;
 
         /// <summary>Load from a HuggingFace <c>tokenizer.json</c> whose model is <c>WordPiece</c>.</summary>
         public static WordPieceTokenizer FromTokenizerJson(string path)

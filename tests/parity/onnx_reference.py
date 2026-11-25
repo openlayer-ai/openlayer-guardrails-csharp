@@ -40,6 +40,8 @@ PROMPT_GUARD_MODEL = os.environ.get("PROMPT_GUARD_MODEL", "protectai/deberta-v3-
 prompt_injection.MODEL_ID = PROMPT_GUARD_MODEL
 NER_MODEL = "dslim/bert-base-NER"
 NER_STRIDE = 14
+# Presidio's NerModelConfiguration defaults to "max"; the others are covered too.
+NER_STRATEGIES = ("simple", "first", "average", "max")
 
 FILLER_EN = (
     "The quarterly report covers revenue, churn and support volume across every region. "
@@ -105,6 +107,12 @@ NER_TEXTS = [
     "Satya Nadella (CEO of Microsoft) spoke at Stanford University in California.",
     "Customer Jean-Luc Picard called from Toronto about account 123456.",
     "東京 and Zürich are cities; O'Neil works for AT&T.",
+    "O'Neill met L'Oréal",
+    "SSN 219-09-9999 and ITIN 912-70-1234",
+    "Maria Silva mora em São Paulo",
+    "the U.S.A. and the U.S.C. code",
+    "Chase bank on Market Street",
+    "My name is Jonathan McAllister-Whitfield and I bank with Rabobank in 's-Hertogenbosch.",
     ("Tim Cook visited Apple offices in Cupertino. " + FILLER_EN) * 12 + "Finally, Sundar Pichai flew to London.",
 ]
 
@@ -216,7 +224,10 @@ def prompt_injection_ref(out):
 
 def ner(out):
     tok = AutoTokenizer.from_pretrained(NER_MODEL)
-    nlp = pipeline("token-classification", model=NER_MODEL, tokenizer=tok, aggregation_strategy="simple", stride=NER_STRIDE)
+    pipelines = {
+        strategy: pipeline("ner", model=NER_MODEL, tokenizer=tok, aggregation_strategy=strategy, stride=NER_STRIDE)
+        for strategy in NER_STRATEGIES
+    }
     cases = []
     for text in NER_TEXTS:
         enc = tok(
@@ -234,13 +245,16 @@ def ner(out):
                     {"ids": ids, "offsets": [list(o) for o in offs]}
                     for ids, offs in zip(enc["input_ids"], enc["offset_mapping"])
                 ],
-                "entities": [
-                    {"label": e["entity_group"], "start": int(e["start"]), "end": int(e["end"]), "score": float(e["score"])}
-                    for e in nlp(text)
-                ],
+                "entities": {
+                    strategy: [
+                        {"label": e["entity_group"], "start": int(e["start"]), "end": int(e["end"]), "score": float(e["score"])}
+                        for e in nlp(text)
+                    ]
+                    for strategy, nlp in pipelines.items()
+                },
             }
         )
-    out["ner"] = {"model": NER_MODEL, "stride": NER_STRIDE, "cases": cases}
+    out["ner"] = {"model": NER_MODEL, "stride": NER_STRIDE, "strategies": list(NER_STRATEGIES), "cases": cases}
 
 
 def guardrails(out):
