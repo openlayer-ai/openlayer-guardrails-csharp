@@ -1,7 +1,7 @@
 # For tools/export/export_onnx.py and tests/parity/onnx_reference.py.
 openlayer-guardrails[toxicity,prompt-injection]==2.0.0
 torch==2.15.0
-transformers==4.46.3
+transformers==5.10.1
 tokenizers==0.20.3
 optimum[onnxruntime]==2.1.0
 onnx==1.23.2
