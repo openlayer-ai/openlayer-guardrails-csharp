@@ -1,0 +1,7 @@
+{
+  "unitary/toxic-bert": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+  "nicholasKluge/ToxiGuardrailPT": "559980bb76d5dfaefd0e2c2a22331c875e7be83f",
+  "meta-llama/Llama-Prompt-Guard-2-86M": "a8ded8e697ce7c355e395a0df51f94adb4a2fd27",
+  "protectai/deberta-v3-base-prompt-injection-v2": "90c9989b1a342275dd0d1a95aad283c04e075671",
+  "dslim/bert-base-NER": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
+}
