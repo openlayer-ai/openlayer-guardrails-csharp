@@ -28,5 +28,18 @@ updates:
       # phonenumbers version (tools/export/requirements.txt). Bump both together.
       - dependency-name: "libphonenumber-csharp"
 
-  # tools/export/requirements*.txt are not listed on purpose: they pin the Python
-  # reference. Bump them by hand, together with the regenerated exports.
+  # tools/export/requirements*.txt pin the Python reference, so bump them by hand,
+  # together with the regenerated exports. This entry only shapes security updates:
+  # open-pull-requests-limit 0 turns off version updates.
+  - package-ecosystem: "pip"
+    directory: "/tools/export"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      # optimum-onnx (the ONNX exporter) supports only transformers < 4.58.
+      # Remove this when an optimum-onnx release supports transformers 5.
+      - dependency-name: "transformers"
+        versions: [">=4.58"]
