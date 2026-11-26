@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Actions are pinned to commit SHAs. Dependabot bumps the SHA and the
+  # version comment together, once a week, in one grouped PR.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      nuget:
+        patterns:
+          - "*"
+    ignore:
+      # Pinned to the libphonenumber release that matches the Python reference's
+      # phonenumbers version (tools/export/requirements.txt). Bump both together.
+      - dependency-name: "libphonenumber-csharp"
+
+  # tools/export/requirements*.txt are not listed on purpose: they pin the Python
+  # reference. Bump them by hand, together with the regenerated exports.
