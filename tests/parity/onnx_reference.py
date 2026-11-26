@@ -16,16 +16,22 @@ has the same DeBERTa-v3 architecture, tokenizer family and binary head. Set
 PROMPT_GUARD_MODEL=meta-llama/Llama-Prompt-Guard-2-86M (with HF_TOKEN) to use
 the real model.
 
+Every model is loaded at the commit pinned in tools/export/model_revisions.json,
+the same commit the export script uses.
+
 Usage:
     python tests/parity/onnx_reference.py [out.json]
 """
 
 from __future__ import annotations
 
+import functools
+import inspect
 import json
 import math
 import os
 import sys
+import warnings
 
 import torch
 from transformers import AutoTokenizer, pipeline
@@ -39,6 +45,39 @@ torch.set_num_threads(1)
 PROMPT_GUARD_MODEL = os.environ.get("PROMPT_GUARD_MODEL", "protectai/deberta-v3-base-prompt-injection-v2")
 prompt_injection.MODEL_ID = PROMPT_GUARD_MODEL
 NER_MODEL = "dslim/bert-base-NER"
+
+with open(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools", "export", "model_revisions.json"),
+    encoding="utf-8",
+) as _fh:
+    REVISIONS: dict[str, str] = json.load(_fh)
+
+
+def _pinned(cls, model_id: str):
+    """Return a factory for ``cls`` that loads ``model_id`` at its pinned revision.
+
+    openlayer-guardrails added the ``model_id`` and ``revision`` arguments after
+    the version pinned in requirements-onnx.txt. Older versions take
+    ``**config``, which would swallow both silently, so check for the named
+    parameters and warn when they are missing instead of pretending the model
+    is pinned. (Older versions still honour the ``MODEL_ID`` patch above.)
+    """
+    params = inspect.signature(cls.__init__).parameters
+    revision = REVISIONS.get(model_id)
+    if "revision" in params and revision is not None:
+        return functools.partial(cls, model_id=model_id, revision=revision)
+    warnings.warn(
+        f"{cls.__name__}: {model_id} is not pinned (no 'revision' argument in this "
+        "openlayer-guardrails version, or no entry in model_revisions.json); "
+        "it loads at the latest commit",
+        stacklevel=2,
+    )
+    return cls
+
+
+ToxicityENGuardrail = _pinned(ToxicityENGuardrail, "unitary/toxic-bert")
+ToxicityPTGuardrail = _pinned(ToxicityPTGuardrail, "nicholasKluge/ToxiGuardrailPT")
+PromptInjectionGuardrail = _pinned(PromptInjectionGuardrail, PROMPT_GUARD_MODEL)
 NER_STRIDE = 14
 # Presidio's NerModelConfiguration defaults to "max"; the others are covered too.
 NER_STRATEGIES = ("simple", "first", "average", "max")
@@ -223,9 +262,9 @@ def prompt_injection_ref(out):
 
 
 def ner(out):
-    tok = AutoTokenizer.from_pretrained(NER_MODEL)
+    tok = AutoTokenizer.from_pretrained(NER_MODEL, revision=REVISIONS[NER_MODEL])
     pipelines = {
-        strategy: pipeline("ner", model=NER_MODEL, tokenizer=tok, aggregation_strategy=strategy, stride=NER_STRIDE)
+        strategy: pipeline("ner", model=NER_MODEL, revision=REVISIONS[NER_MODEL], tokenizer=tok, aggregation_strategy=strategy, stride=NER_STRIDE)
         for strategy in NER_STRATEGIES
     }
     cases = []

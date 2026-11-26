@@ -130,6 +130,30 @@ python tools/export/export_onnx.py ./models               # every ungated model
 HF_TOKEN=... python tools/export/export_onnx.py ./models prompt-guard
 ```
 
+The export downloads each model at the commit pinned in `tools/export/model_revisions.json`. These
+are the weights the parity tests run against.
+
+The .NET guardrails never download anything: they read only the exported directories. The
+download happens in the export step, through `huggingface_hub`, so set the standard Hugging Face
+variables there if the Hub is not reachable (for example, a Hugging Face remote repository in
+Artifactory or Nexus):
+
+```sh
+export HF_ENDPOINT=https://artifactory.example.com/api/huggingfaceml/hf-remote
+export HF_TOKEN=<your-mirror-key>
+python tools/export/export_onnx.py ./models
+```
+
+| Variable | Purpose |
+|---|---|
+| `HF_ENDPOINT` | Base URL of the Hub or of your mirror |
+| `HF_TOKEN` | Token for the Hub (and gated models), or the key of your mirror |
+| `HF_HUB_CACHE` | Where downloaded files are cached |
+| `HF_HUB_OFFLINE=1` | Use only the cache; never call the network |
+
+For air-gapped deployments, run the export on a machine with access and copy the output directory
+to the target.
+
 Thresholds, categories, chunking of long texts (`MaxLength = null`), sentence-pair scoring of
 outputs (Portuguese) and all metadata keys match the Python guardrails.
 
