@@ -11,6 +11,6 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageTags>openlayer;guardrails;pii;presidio;cpni;llm;ai</PackageTags>
     <!-- Both packages ship together; release-please bumps this one line. -->
-    <Version>0.0.0</Version> <!-- x-release-please-version -->
+    <Version>0.1.0</Version> <!-- x-release-please-version -->
   </PropertyGroup>
 </Project>
