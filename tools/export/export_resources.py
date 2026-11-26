@@ -238,7 +238,9 @@ def export_lemmas():
 def export_public_suffixes():
     import tldextract
 
-    extractor = tldextract.tldextract.TLD_EXTRACTOR._get_tld_extractor()
+    # The default extractor downloads the live list (and caches it), so the export would change
+    # whenever publicsuffix.org does. Use the snapshot that ships in the pinned tldextract wheel.
+    extractor = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)._get_tld_extractor()
     return {
         "tldextract_version": md.version("tldextract"),
         "public": sorted(extractor.tlds_excl_private),

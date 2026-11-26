@@ -106,7 +106,19 @@ def normalize_reason(reason):
     return reason
 
 
+def pin_public_suffix_list() -> None:
+    """Make Presidio's email/URL validation use the PSL snapshot in the pinned tldextract wheel.
+
+    By default tldextract downloads the live list, so the reference would drift with
+    publicsuffix.org. export_resources.py exports the same snapshot for the C# port.
+    """
+    import tldextract.tldextract as tx
+
+    tx.TLD_EXTRACTOR = tx.TLDExtract(suffix_list_urls=(), cache_dir=None)
+
+
 def main() -> None:
+    pin_public_suffix_list()
     parser = argparse.ArgumentParser()
     parser.add_argument("--harvest", help="path to openlayer-guardrails/tests")
     parser.add_argument("--out", default=os.path.join(HERE, "fixtures", "presidio_reference.json"))
