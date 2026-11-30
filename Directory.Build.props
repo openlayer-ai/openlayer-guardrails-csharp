@@ -10,7 +10,8 @@
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageTags>openlayer;guardrails;pii;presidio;cpni;llm;ai</PackageTags>
-    <!-- Both packages ship together; release-please bumps this one line. -->
-    <Version>0.1.0</Version> <!-- x-release-please-version -->
+    <!-- Both packages ship together. The release workflow (.github/workflows/release.yml)
+         passes the version from the release tag with -p:Version; local builds are 0.0.0-dev. -->
+    <Version>0.0.0-dev</Version>
   </PropertyGroup>
 </Project>

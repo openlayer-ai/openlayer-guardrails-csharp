@@ -1,0 +1,150 @@
+# Manual, trunk-based release, the same model as openlayer's deploy_trunk.yml and the Python
+# openlayer-guardrails release:
+#
+#   - Run this workflow on main. semantic-release reads the conventional commits since the last
+#     v* tag and works out the next version (fix -> patch, feat -> minor, breaking -> major).
+#     It pushes the tag and a GitHub release with the notes. There is no version-bump commit:
+#     main only takes changes through pull requests, and the build stamps the version.
+#   - Both packages are packed with that version and pushed to nuget.org, and the .nupkg files
+#     are attached to the GitHub release.
+#   - dry_run=true only prints the next version and the release notes.
+#   - tag=vX.Y.Z re-publishes an existing release whose nuget.org upload failed.
+#
+# Only repository admins and write collaborators can release.
+#
+# Publishing uses nuget.org Trusted Publishing (GitHub OIDC), so no API key is stored. The
+# nuget.org policy must match: owner openlayer-ai, repository openlayer-guardrails-csharp,
+# workflow release.yml. NUGET_USER (a repository *variable*) is the nuget.org profile name of
+# the account that owns the policy.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print the next version and the release notes
+        type: boolean
+        default: false
+      tag:
+        description: Re-publish an existing release tag (e.g. v0.2.0). Leave empty for a new release.
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'openlayer-ai/openlayer-guardrails-csharp'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the tag, create the GitHub release, attach the packages
+      id-token: write # OIDC token for nuget.org Trusted Publishing
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Gate releases to admins and write collaborators
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.actor }}
+          REF: ${{ github.ref }}
+        run: |
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .permission)
+          echo "$ACTOR has '$permission' access"
+          if [[ "$permission" != admin && "$permission" != write ]]; then
+            echo "::error::Only repository admins and write collaborators can release."; exit 1
+          fi
+          if [[ -z "$TAG" && "$REF" != refs/heads/main ]]; then
+            echo "::error::Run the release on main (got $REF)."; exit 1
+          fi
+          if [[ -n "$TAG" ]]; then
+            gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build and test
+        run: dotnet test Openlayer.Guardrails.slnx -c Release
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: inputs.tag == ''
+        with:
+          node-version: 22
+
+      - name: Tag and create the GitHub release (semantic-release)
+        if: inputs.tag == ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund \
+            semantic-release@25.0.9 @semantic-release/exec@7.1.0 conventional-changelog-conventionalcommits@8.0.0
+          if [[ "$DRY_RUN" == true ]]; then
+            npx semantic-release --dry-run
+          else
+            npx semantic-release
+          fi
+
+      - name: Resolve the version
+        id: version
+        run: |
+          if [[ -n "$TAG" ]]; then
+            version="${TAG#v}"
+          elif [[ -f .release-version ]]; then
+            version=$(cat .release-version)
+          else
+            echo "::notice::No release: no fix, feat or breaking commit since the last tag."
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$DRY_RUN" == true ]]; then
+            echo "::notice::Dry run: the next version is $version. Nothing was tagged or published."
+          fi
+
+      - name: Pack
+        if: steps.version.outputs.version && inputs.dry_run == false
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: dotnet pack Openlayer.Guardrails.slnx -c Release -o artifacts -p:Version="$VERSION"
+
+      - name: Check release environment
+        if: steps.version.outputs.version && inputs.dry_run == false
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: |
+          if [ -z "${NUGET_USER:-}" ]; then
+            echo "::error::Set the NUGET_USER repository variable (nuget.org profile name that owns the Trusted Publishing policy)."; exit 1
+          fi
+
+      - name: Log in to nuget.org (OIDC)
+        id: login
+        if: steps.version.outputs.version && inputs.dry_run == false
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
+      - name: Push to nuget.org
+        if: steps.version.outputs.version && inputs.dry_run == false
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "artifacts/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Attach the packages to the GitHub release
+        if: steps.version.outputs.version && inputs.dry_run == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release upload "v$VERSION" artifacts/*.nupkg --clobber --repo "$GITHUB_REPOSITORY"

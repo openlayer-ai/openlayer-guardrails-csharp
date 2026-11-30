@@ -7,3 +7,7 @@ TestResults/
 *.nupkg
 .venv/
 .claude/
+
+# semantic-release (release workflow)
+node_modules/
+.release-version
