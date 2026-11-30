@@ -1,5 +1,8 @@
 # Changelog
 
+Release notes for 0.1.0 and later versions are on the
+[GitHub releases page](https://github.com/openlayer-ai/openlayer-guardrails-csharp/releases).
+
 ## 0.1.0 (2026-11-26)
 
 

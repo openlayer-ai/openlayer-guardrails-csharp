@@ -204,6 +204,17 @@ dotnet test
 
 See `tests/parity/README.md` for the ONNX model parity tests.
 
+## Releasing
+
+Releases are manual and trunk-based. Run the **Release** workflow on `main` (Actions → Release →
+Run workflow, or `gh workflow run release.yml --ref main`). semantic-release reads the
+[conventional commits](https://www.conventionalcommits.org/) since the last `v*` tag, tags the
+next version (`fix` → patch, `feat` → minor, breaking change → major), creates the GitHub
+release, and pushes both packages to nuget.org. Only admins and write collaborators can run it.
+
+- `dry_run: true` prints the next version and the release notes without releasing.
+- `tag: vX.Y.Z` re-publishes an existing release whose nuget.org upload failed.
+
 ## License
 
 Apache-2.0. The exported data comes from Presidio (MIT), spaCy and spacy-lookups-data (MIT), and
