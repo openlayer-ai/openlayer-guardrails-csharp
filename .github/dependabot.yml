@@ -17,8 +17,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # fix(deps) makes the Release workflow publish a patch version, so package users get the
+    # updated dependencies. NuGet has no separate dev-dependency prefix, so test-only updates
+    # also make a patch release.
     commit-message:
-      prefix: "chore(deps)"
+      prefix: "fix(deps)"
     groups:
       nuget:
         patterns:
