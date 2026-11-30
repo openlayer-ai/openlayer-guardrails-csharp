@@ -121,11 +121,14 @@ var result = toxicity.CheckInput(new Dictionary<string, object?> { ["message"] =
 | `PromptInjectionGuardrail` | `meta-llama/Llama-Prompt-Guard-2-86M` (gated: accept the license and set `HF_TOKEN`) | `prompt-guard` |
 | `BertNerModel` | `dslim/bert-base-NER` | `bert-base-ner` |
 
-Export the models to ONNX once (Python, about 2 GB), then point each guardrail at its directory, or
-set `OPENLAYER_GUARDRAILS_MODELS_DIR` to the parent directory:
+Export the models to ONNX once with the script in this repository (Python 3.12, about 2 GB), then
+point each guardrail at its directory, or set `OPENLAYER_GUARDRAILS_MODELS_DIR` to the parent
+directory:
 
 ```sh
-pip install -r tools/export/requirements-onnx.txt
+git clone https://github.com/openlayer-ai/openlayer-guardrails-csharp.git
+cd openlayer-guardrails-csharp
+pip install --extra-index-url https://download.pytorch.org/whl/cpu -r tools/export/requirements-onnx.txt
 python tools/export/export_onnx.py ./models               # every ungated model
 HF_TOKEN=... python tools/export/export_onnx.py ./models prompt-guard
 ```
@@ -202,7 +205,8 @@ python tests/parity/reference.py
 dotnet test
 ```
 
-See `tests/parity/README.md` for the ONNX model parity tests.
+See [`tests/parity/README.md`](https://github.com/openlayer-ai/openlayer-guardrails-csharp/blob/main/tests/parity/README.md)
+for the ONNX model parity tests.
 
 ## Releasing
 
@@ -214,6 +218,23 @@ release, and pushes both packages to nuget.org. Only admins and write collaborat
 
 - `dry_run: true` prints the next version and the release notes without releasing.
 - `tag: vX.Y.Z` re-publishes an existing release whose nuget.org upload failed.
+
+## Contributing
+
+Issues and pull requests are welcome. Use [conventional commit](https://www.conventionalcommits.org/)
+titles for pull requests: the title becomes the squash commit, and the release version comes from it.
+Before you open a pull request, run:
+
+```sh
+dotnet format --verify-no-changes
+dotnet build -warnaserror
+dotnet test
+```
+
+A change to the PII logic must keep the parity tests green. If the change is on purpose, explain in
+the pull request why the .NET result differs from the Python library.
+
+To report a security vulnerability, see [SECURITY.md](https://github.com/openlayer-ai/openlayer-guardrails-csharp/blob/main/SECURITY.md).
 
 ## License
 

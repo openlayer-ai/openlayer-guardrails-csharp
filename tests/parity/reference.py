@@ -14,7 +14,7 @@ Offsets are written in UTF-16 code units, the unit C# strings use.
 Usage (in a venv with tools/export/requirements.txt installed):
 
     python tests/parity/reference.py                      # write tests/parity/fixtures/presidio_reference.json
-    python tests/parity/reference.py --harvest ../openlayer-guardrails/tests
+    python tests/parity/reference.py --harvest ../openlayer-guardrails/tests  # maintainers: the Python repo is private
                                                           # refresh python_test_strings.txt first
 """
 
